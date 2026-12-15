@@ -9,6 +9,7 @@
 .reading-guide{border-top:1px solid var(--line);padding-top:24px;max-width:850px;color:var(--muted)}
 .reading-guide h3{font-size:1.125rem;color:var(--ink);margin-bottom:16px}
 footer{display:flex;justify-content:space-between;gap:20px;padding-top:25px;padding-bottom:35px;font-size:.75rem;color:var(--muted)}.footer-dot{padding:0 10px;color:#a0afc3}.load-status{padding:25px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:35px}.load-status.error{color:#8c321d;border-color:#d79c8e}
+.field-code-start{grid-column:1}
 .section-title{flex:1;min-width:0}
 .deal-title{position:relative;display:flex;align-items:center;gap:12px}
 .ethics-help{display:flex;align-items:center;flex-shrink:0}

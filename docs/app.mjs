@@ -10,7 +10,7 @@ const labels = {
 };
 const groups = [
   ['The client',['Client','Comp_size','Growth','Source','Partnership','Att_t_client']],
-  ['The opportunity',['Product','Deal_type','Up_sale','Cross_sale','Competitors','Strat_deal','Seller']],
+  ['The opportunity',['Deal_type','Up_sale','Cross_sale','Competitors','Strat_deal','Product','Seller']],
   ['The buying process',['Authority','Purch_dept','Budgt_alloc','Forml_tend','RFI','RFP','Posit_statm','Scope','Needs_def']],
 ];
 const base = {Product:'Product A',Seller:'Seller 1',Authority:'Mid',Comp_size:'Mid',Competitors:'No',
@@ -51,13 +51,19 @@ function renderFields() {
     names.forEach(name=>{
       const field=model.fields.find(item=>item.name===name);
       const container=document.createElement('div');container.className='field';
+      if(name==='Product')container.classList.add('field-code-start');
       const label=document.createElement('label');label.htmlFor=name;label.textContent=labels[name];
       const select=document.createElement('select');select.id=name;select.name=name;select.required=true;
-      field.categories.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)});
+      field.categories.forEach(value=>{
+        const option=document.createElement('option');option.value=value;
+        const recommended=(name==='Product'||name==='Seller')&&value===base[name];
+        option.textContent=recommended?`${value} — recommended`:value;
+        select.append(option);
+      });
       container.append(label,select);
       if(name==='Seller'||name==='Product'){
         const help=document.createElement('p');help.className='field-help';help.id=`${name}-help`;
-        help.textContent=name==='Seller'?'Anonymized code, not an employee rating.':'Anonymized category from the original dataset.';
+        help.textContent='The recommended option is a demo default.';
         select.setAttribute('aria-describedby',help.id);container.append(help);
       }
       grid.append(container);
