@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore REACHBACK, a machine learning demonstration for scoring open B2B sales opportunities.">
   <title>REACHBACK · Deal explorer</title>
-  <link rel="stylesheet" href="styles.css?v=score-panel">
-  <script type="module" src="app.mjs?v=ethics-tooltip"></script>
+  <link rel="stylesheet" href="styles.css?v=results-on-demand">
+  <script type="module" src="app.mjs?v=results-on-demand"></script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="./" aria-label="REACHBACK home"><span class="brand-mark" aria-hidden="true">R</span> REACHBACK</a><span class="course">A machine learning project <span class="course-detail">/ CMSI 5350</span></span></header>
@@ -43,23 +43,20 @@
         </div>
         <form id="deal-form">
           <div id="fields"></div>
-          <div class="form-bottom"><p>All 22 attributes are included in this model.</p><button class="primary" type="submit">Predict this deal</button></div>
+          <div class="form-bottom"><p>All 22 attributes are included in this model.</p><button class="primary" type="submit">Predict this deal</button><p class="input-status" id="input-status" role="status" hidden></p></div>
         </form>
       </section>
-      <aside class="result-column" aria-labelledby="result-heading">
+      <aside class="result-column" id="result-column" aria-labelledby="result-heading" hidden>
         <section class="result-card" aria-live="polite" aria-atomic="true">
-          <p class="eyebrow">MODEL OUTPUT</p><h2 id="result-heading">A signal for your next step.</h2>
-          <div id="empty-result"><div class="empty-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>Set up a scenario and select <strong>Predict this deal</strong> to see its score.</p></div>
-          <div id="prediction" hidden>
+          <p class="eyebrow">MODEL OUTPUT</p><h2 id="result-heading">Prediction</h2>
+          <div id="prediction">
             <div class="score-row"><span id="score" class="score"></span><span class="score-label">model win score<br><span>not a calibrated probability</span></span></div>
             <div class="score-track" aria-hidden="true"><div id="score-fill"></div><span class="threshold-mark"></span></div><div class="scale"><span>0%</span><span>50% cutoff</span><span>100%</span></div>
             <div class="classification"><span>Predicted outcome</span><strong id="outcome"></strong></div>
             <p id="score-explanation"></p>
             <div class="client-note" id="client-note"></div>
           </div>
-          <p class="input-status" id="input-status"></p>
         </section>
-        <p class="privacy">Predictions run in your browser. Deal inputs are not uploaded or saved.</p>
       </aside>
     </div>
     <details class="method">

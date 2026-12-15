@@ -26,6 +26,9 @@ const presets = {
 };
 const form = document.querySelector('#deal-form');
 const status = document.querySelector('#load-status');
+const workspace = document.querySelector('#workspace');
+const resultColumn = document.querySelector('#result-column');
+const inputStatus = document.querySelector('#input-status');
 let model;
 
 function selectPreset(name) {
@@ -34,9 +37,10 @@ function selectPreset(name) {
   markChanged();
 }
 function markChanged() {
-  document.querySelector('#prediction').hidden=true;
-  document.querySelector('#empty-result').hidden=false;
-  document.querySelector('#input-status').textContent='Ready when you are. Select Predict to score these inputs.';
+  resultColumn.hidden=true;
+  workspace.classList.remove('has-result');
+  inputStatus.hidden=true;
+  inputStatus.textContent='';
 }
 function renderFields() {
   const fieldContainer=document.querySelector('#fields');
@@ -79,9 +83,11 @@ form.addEventListener('submit',event=>{
       ? 'New-client caution: in held-out evaluation, this method found only about 7% of new-client wins at this cutoff.'
       : deal.Client==='Past' ? 'Very limited evidence: the dataset contains only four past-client deals. This scenario is especially uncertain.'
       : 'Current-client caution: in held-out evaluation, about 77% of current-client losses were incorrectly labeled Won.';
-    document.querySelector('#empty-result').hidden=true;document.querySelector('#prediction').hidden=false;
-    document.querySelector('#input-status').textContent='Scored with your current inputs.';
-  } catch(error) {document.querySelector('#input-status').textContent=error.message;}
+    inputStatus.hidden=true;
+    resultColumn.hidden=false;
+    workspace.classList.add('has-result');
+    resultColumn.scrollIntoView({block:'nearest'});
+  } catch(error) {inputStatus.textContent=error.message;inputStatus.hidden=false;}
 });
 document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>selectPreset(button.dataset.preset)));
 document.querySelector('#reset').addEventListener('click',()=>selectPreset('current'));
