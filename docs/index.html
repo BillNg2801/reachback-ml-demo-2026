@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore REACHBACK, a machine learning demonstration for scoring open B2B sales opportunities.">
   <title>REACHBACK · Deal explorer</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="styles.css?v=ethics-tooltip">
+  <script type="module" src="app.mjs?v=ethics-tooltip"></script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="./" aria-label="REACHBACK home"><span class="brand-mark" aria-hidden="true">R</span> REACHBACK</a><span class="course">A machine learning project <span class="course-detail">/ CMSI 5350</span></span></header>
@@ -20,7 +20,22 @@
     <div id="load-status" role="status" class="load-status">Loading the prediction model…</div>
     <div class="workspace" id="workspace" hidden>
       <section class="editor" aria-labelledby="deal-heading">
-        <div class="section-heading"><div><p class="eyebrow">YOUR SCENARIO</p><h2 id="deal-heading">Build a deal</h2></div><button class="text-button" id="reset" type="button">Reset</button></div>
+        <div class="section-heading">
+          <div class="section-title">
+            <p class="eyebrow">YOUR SCENARIO</p>
+            <div class="deal-title">
+              <h2 id="deal-heading">Build a deal</h2>
+              <div class="ethics-help" id="ethics-help">
+                <button class="help-button" id="ethics-button" type="button" aria-label="Ethics and model limitations" aria-describedby="ethics-tooltip"><span aria-hidden="true">?</span></button>
+                <div class="ethics-tooltip" id="ethics-tooltip" role="tooltip" hidden>
+                  <h3>Support a decision. Don’t automate it.</h3>
+                  <p>This is a course demonstration trained on one company’s historical deals. It cannot guarantee an outcome or tell you whom to stop calling.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="text-button" id="reset" type="button">Reset</button>
+        </div>
         <div class="presets" aria-label="Example scenarios">
           <button type="button" data-preset="current" aria-pressed="true">Current client</button>
           <button type="button" data-preset="new" aria-pressed="false">New client</button>
@@ -44,7 +59,6 @@
           </div>
           <p class="input-status" id="input-status"></p>
         </section>
-        <div class="read-me"><span class="small-icon" aria-hidden="true">i</span><div><h3>Support a decision. Don’t automate it.</h3><p>This is a course demonstration trained on one company’s historical deals. It cannot guarantee an outcome or tell you whom to stop calling.</p></div></div>
         <p class="privacy">Predictions run in your browser. Deal inputs are not uploaded or saved.</p>
       </aside>
     </div>

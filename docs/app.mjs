@@ -86,6 +86,48 @@ form.addEventListener('submit',event=>{
 document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>selectPreset(button.dataset.preset)));
 document.querySelector('#reset').addEventListener('click',()=>selectPreset('current'));
 
+const ethicsHelp=document.querySelector('#ethics-help');
+const ethicsButton=document.querySelector('#ethics-button');
+const ethicsTooltip=document.querySelector('#ethics-tooltip');
+let ethicsHovered=false, ethicsFocused=false, ethicsTapped=false, ethicsDismissed=false;
+function updateEthicsTooltip() {
+  ethicsTooltip.hidden=ethicsDismissed||!(ethicsHovered||ethicsFocused||ethicsTapped);
+}
+ethicsHelp.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='touch')return;
+  ethicsHovered=true;ethicsDismissed=false;updateEthicsTooltip();
+});
+ethicsHelp.addEventListener('pointerleave',event=>{
+  if(event.pointerType==='touch')return;
+  ethicsHovered=false;updateEthicsTooltip();
+});
+ethicsButton.addEventListener('focus',()=>{
+  ethicsFocused=ethicsButton.matches(':focus-visible');
+  if(ethicsFocused)ethicsDismissed=false;
+  updateEthicsTooltip();
+});
+ethicsButton.addEventListener('blur',()=>{
+  ethicsFocused=false;updateEthicsTooltip();
+});
+ethicsButton.addEventListener('click',event=>{
+  if(event.pointerType==='touch'||matchMedia('(hover: none)').matches){
+    ethicsTapped=!ethicsTapped;ethicsDismissed=false;
+  }else if(event.detail===0){
+    ethicsFocused=true;ethicsDismissed=false;
+  }
+  updateEthicsTooltip();
+});
+document.addEventListener('pointerdown',event=>{
+  if(!ethicsHelp.contains(event.target)){
+    ethicsTapped=false;updateEthicsTooltip();
+  }
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    ethicsDismissed=true;ethicsTapped=false;updateEthicsTooltip();
+  }
+});
+
 try {
   const response=await fetch(new URL('./model.json',import.meta.url));
   if(!response.ok) throw new Error('Model download failed.');
