@@ -2,6 +2,8 @@
 
 An educational browser demonstration for CMSI 5350, Fall 2026, by Nguyen Phan Anh.
 
+**Live website:** [Try the REACHBACK deal explorer](https://billng2801.github.io/reachback-ml-demo-2026/)
+
 Choose 22 categorical deal attributes or start with an illustrative preset, then run a real random-forest prediction in your browser. No entered deal information is uploaded or saved.
 
 ## Scope
