@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore REACHBACK, a machine learning demonstration for scoring open B2B sales opportunities.">
   <title>REACHBACK · Deal explorer</title>
-  <link rel="stylesheet" href="styles.css?v=ethics-tooltip">
+  <link rel="stylesheet" href="styles.css?v=score-panel">
   <script type="module" src="app.mjs?v=ethics-tooltip"></script>
 </head>
 <body>
@@ -62,16 +62,22 @@
         <p class="privacy">Predictions run in your browser. Deal inputs are not uploaded or saved.</p>
       </aside>
     </div>
-    <section class="evidence" aria-labelledby="evidence-heading">
-      <div><p class="eyebrow">BEHIND THE SCORE</p><h2 id="evidence-heading">Better ranking.<br>Real limitations.</h2><p>Evaluation used three repeats of five grouped test folds. Identical input patterns stayed together, and tuning happened inside training folds.</p></div>
-      <div class="evidence-stats"><div><strong>0.816</strong><span>Average precision<br><small>random forest · fold SD 0.047</small></span></div><div><strong>0.674</strong><span>Average precision<br><small>current-client baseline · SD 0.032</small></span></div><div><strong>7.4%</strong><span>New-client wins found<br><small>random forest · default cutoff</small></span></div></div>
-    </section>
-    <details class="method"><summary>How to read this demonstration</summary><div>
-      <p>The score averages the positive-class predictions of 200 trees. A score above 50% is labeled Won; a score at or below 50% is labeled Lost. Calibration has not been evaluated, so a 70% model score should not be interpreted as a verified 70% chance of winning.</p>
-      <p>The interactive model is a final refit on all 448 rows after a separate grouped parameter search. The evaluation numbers above come from held-out notebook predictions, not predictions on the final model’s training data. Changing an input explores model behavior; it does not establish cause and effect.</p>
-      <p>All inputs are categorical. Product and seller codes are anonymized dataset categories; they do not identify a visitor’s real products or staff. Seller codes must not be used as employee performance ratings. Feature timestamps are unavailable, so some attributes may only be known late in a deal. The model is not validated for new businesses or operational sales use.</p>
-      <p>Data: Bohanec / Salvirt B2B opportunity dataset. The recovered source does not specify a license or document consent terms. No raw customer rows are included in this website. <a href="https://doi.org/10.1016/j.eswa.2016.11.010" target="_blank" rel="noopener noreferrer">Read the original research</a>.</p>
-    </div></details>
+    <details class="method">
+      <summary>Behind the score &amp; how to read it</summary>
+      <div class="method-content">
+        <section class="evidence" aria-labelledby="evidence-heading">
+          <div><p class="eyebrow">BEHIND THE SCORE</p><h2 id="evidence-heading">Better ranking.<br>Real limitations.</h2><p>Evaluation used three repeats of five grouped test folds. Identical input patterns stayed together, and tuning happened inside training folds.</p></div>
+          <div class="evidence-stats"><div><strong>0.816</strong><span>Average precision<br><small>random forest · fold SD 0.047</small></span></div><div><strong>0.674</strong><span>Average precision<br><small>current-client baseline · SD 0.032</small></span></div><div><strong>7.4%</strong><span>New-client wins found<br><small>random forest · default cutoff</small></span></div></div>
+        </section>
+        <div class="reading-guide">
+          <h3>How to read this demonstration</h3>
+          <p>The score averages the positive-class predictions of 200 trees. A score above 50% is labeled Won; a score at or below 50% is labeled Lost. Calibration has not been evaluated, so a 70% model score should not be interpreted as a verified 70% chance of winning.</p>
+          <p>The interactive model is a final refit on all 448 rows after a separate grouped parameter search. The evaluation numbers above come from held-out notebook predictions, not predictions on the final model’s training data. Changing an input explores model behavior; it does not establish cause and effect.</p>
+          <p>All inputs are categorical. Product and seller codes are anonymized dataset categories; they do not identify a visitor’s real products or staff. Seller codes must not be used as employee performance ratings. Feature timestamps are unavailable, so some attributes may only be known late in a deal. The model is not validated for new businesses or operational sales use.</p>
+          <p>Data: Bohanec / Salvirt B2B opportunity dataset. The recovered source does not specify a license or document consent terms. No raw customer rows are included in this website. <a href="https://doi.org/10.1016/j.eswa.2016.11.010" target="_blank" rel="noopener noreferrer">Read the original research</a>.</p>
+        </div>
+      </div>
+    </details>
   </main>
   <footer><span>REACHBACK <span class="footer-dot">/</span> Nguyen Phan Anh</span><span>CMSI 5350 · Fall 2026 · Educational demonstration</span></footer>
 </body>
