@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore REACHBACK, a machine learning demonstration for scoring open B2B sales opportunities.">
+  <title>REACHBACK · Deal explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./" aria-label="REACHBACK home"><span class="brand-mark" aria-hidden="true">R</span> REACHBACK</a><span class="course">A machine learning project <span class="course-detail">/ CMSI 5350</span></span></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">THE DEAL EXPLORER</p>
+      <h1 id="title">Which deal gets<br>your next call?</h1>
+      <p class="lead">Explore how a model scores an open sales opportunity. Start with an example, change the details, and see what happens.</p>
+      <div class="intro-meta"><span>448 historical deals</span><span>22 deal attributes</span><span>200 decision trees</span></div>
+    </section>
+    <div id="load-status" role="status" class="load-status">Loading the prediction model…</div>
+    <div class="workspace" id="workspace" hidden>
+      <section class="editor" aria-labelledby="deal-heading">
+        <div class="section-heading"><div><p class="eyebrow">YOUR SCENARIO</p><h2 id="deal-heading">Build a deal</h2></div><button class="text-button" id="reset" type="button">Reset</button></div>
+        <div class="presets" aria-label="Example scenarios">
+          <button type="button" data-preset="current" aria-pressed="true">Current client</button>
+          <button type="button" data-preset="new" aria-pressed="false">New client</button>
+          <button type="button" data-preset="uncertain" aria-pressed="false">Early conversation</button>
+        </div>
+        <p class="hint">Illustrative examples, not actual customer records. Every field is editable.</p>
+        <form id="deal-form">
+          <div id="fields"></div>
+          <div class="form-bottom"><p>All 22 attributes are included in this model.</p><button class="primary" type="submit">Predict this deal</button></div>
+        </form>
+      </section>
+      <aside class="result-column" aria-labelledby="result-heading">
+        <section class="result-card" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow">MODEL OUTPUT</p><h2 id="result-heading">A signal for your next step.</h2>
+          <div id="empty-result"><div class="empty-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>Set up a scenario and select <strong>Predict this deal</strong> to see its score.</p></div>
+          <div id="prediction" hidden>
+            <div class="score-row"><span id="score" class="score"></span><span class="score-label">model win score<br><span>not a calibrated probability</span></span></div>
+            <div class="score-track" aria-hidden="true"><div id="score-fill"></div><span class="threshold-mark"></span></div><div class="scale"><span>0%</span><span>50% cutoff</span><span>100%</span></div>
+            <div class="classification"><span>Predicted outcome</span><strong id="outcome"></strong></div>
+            <p id="score-explanation"></p>
+            <div class="client-note" id="client-note"></div>
+          </div>
+          <p class="input-status" id="input-status"></p>
+        </section>
+        <div class="read-me"><span class="small-icon" aria-hidden="true">i</span><div><h3>Support a decision. Don’t automate it.</h3><p>This is a course demonstration trained on one company’s historical deals. It cannot guarantee an outcome or tell you whom to stop calling.</p></div></div>
+        <p class="privacy">Predictions run in your browser. Deal inputs are not uploaded or saved.</p>
+      </aside>
+    </div>
+    <section class="evidence" aria-labelledby="evidence-heading">
+      <div><p class="eyebrow">BEHIND THE SCORE</p><h2 id="evidence-heading">Better ranking.<br>Real limitations.</h2><p>Evaluation used three repeats of five grouped test folds. Identical input patterns stayed together, and tuning happened inside training folds.</p></div>
+      <div class="evidence-stats"><div><strong>0.816</strong><span>Average precision<br><small>random forest · fold SD 0.047</small></span></div><div><strong>0.674</strong><span>Average precision<br><small>current-client baseline · SD 0.032</small></span></div><div><strong>7.4%</strong><span>New-client wins found<br><small>random forest · default cutoff</small></span></div></div>
+    </section>
+    <details class="method"><summary>How to read this demonstration</summary><div>
+      <p>The score averages the positive-class predictions of 200 trees. A score above 50% is labeled Won; a score at or below 50% is labeled Lost. Calibration has not been evaluated, so a 70% model score should not be interpreted as a verified 70% chance of winning.</p>
+      <p>The interactive model is a final refit on all 448 rows after a separate grouped parameter search. The evaluation numbers above come from held-out notebook predictions, not predictions on the final model’s training data. Changing an input explores model behavior; it does not establish cause and effect.</p>
+      <p>All inputs are categorical. Product and seller codes are anonymized dataset categories; they do not identify a visitor’s real products or staff. Seller codes must not be used as employee performance ratings. Feature timestamps are unavailable, so some attributes may only be known late in a deal. The model is not validated for new businesses or operational sales use.</p>
+      <p>Data: Bohanec / Salvirt B2B opportunity dataset. The recovered source does not specify a license or document consent terms. No raw customer rows are included in this website. <a href="https://doi.org/10.1016/j.eswa.2016.11.010" target="_blank" rel="noopener noreferrer">Read the original research</a>.</p>
+    </div></details>
+  </main>
+  <footer><span>REACHBACK <span class="footer-dot">/</span> Nguyen Phan Anh</span><span>CMSI 5350 · Fall 2026 · Educational demonstration</span></footer>
+</body>
+</html>
